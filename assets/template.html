@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{DOC_TITLE}}</title>
+<style>
+  :root {
+    --bg: #faf6f1;
+    --card: #ffffff;
+    --text: #4a403a;
+    --muted: #8c8279;
+    --line: #e8e3dd;
+    --accent: #d97757;
+    --accent-soft: #fbf0ed;
+    --green: #2e8555;
+    --green-soft: #eaf3ec;
+    --amber: #c27903;
+    --amber-soft: #fdf3e1;
+    --red: #c84545;
+    --red-soft: #fdf0f0;
+    --purple: #8154b1;
+    --purple-soft: #f4edfd;
+    --codebg: #1a1a19;
+    --shadow: 0 12px 36px rgba(74, 64, 58, .08);
+    --radius: 22px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #1a1a19;
+    --card: #252423;
+    --text: #ebebeb;
+    --muted: #a3a3a3;
+    --line: #3d3c3a;
+    --accent: #e29378;
+    --accent-soft: rgba(226, 147, 120, 0.15);
+    --green: #49a86e;
+    --green-soft: rgba(73, 168, 110, 0.15);
+    --amber: #ddaa33;
+    --amber-soft: rgba(221, 170, 51, 0.15);
+    --red: #e26868;
+    --red-soft: rgba(226, 104, 104, 0.15);
+    --purple: #a57ce0;
+    --purple-soft: rgba(165, 124, 224, 0.15);
+    --codebg: #111111;
+    --shadow: 0 12px 36px rgba(0, 0, 0, .3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  * { box-sizing: border-box; transition: background 0.3s, border-color 0.3s, color 0.3s; }
+
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(217, 119, 87, .06), transparent 40%),
+      radial-gradient(circle at top right, rgba(129, 84, 177, .04), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 24px; background: rgba(250, 246, 241, 0.7);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 100;
+  }
+  [data-theme="dark"] nav { background: rgba(26, 26, 25, 0.7); }
+
+  .nav-title { font-weight: 800; font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px;}
+  .theme-toggle {
+    background: transparent; border: 1px solid var(--line); border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; display: grid; place-items: center; font-size: 16px;
+  }
+
+  .page { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 72px; }
+
+  .hero {
+    background: linear-gradient(135deg, #2d2c2a, #1a1a19); color: white;
+    border-radius: 30px; padding: 48px 48px 52px 48px; box-shadow: var(--shadow);
+    text-align: center; margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+    border-radius: 999px; background: rgba(255,255,255,.1); font-size: 14px;
+    font-weight: 600; letter-spacing: .05em; margin-bottom: 20px;
+  }
+
+  .hero h1 { margin: 0; font-size: clamp(32px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.03em; font-weight: 900; }
+  .hero p { max-width: 700px; margin: 20px auto 0; color: rgba(255,255,255,.85); font-size: 18px; }
+
+  .search-wrapper { position: relative; max-width: 650px; margin: 0 auto 40px; z-index: 10; }
+  .search-wrapper input {
+    width: 100%; padding: 18px 24px 18px 56px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 24px; color: var(--text);
+    font-size: 18px; outline: none; transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(74, 64, 58, 0.08);
+  }
+  [data-theme="dark"] .search-wrapper input { box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+  .search-wrapper input:focus { border-color: var(--accent); box-shadow: 0 10px 40px rgba(217, 119, 87, 0.15); }
+  .search-wrapper i { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--muted); }
+
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px;
+    position: sticky; top: 60px; z-index: 10;
+    background: rgba(250, 246, 241, .85); backdrop-filter: blur(12px);
+    padding: 12px; border-radius: 20px; border: 1px solid var(--line);
+  }
+  [data-theme="dark"] .nav-tabs { background: rgba(26, 26, 25, .85); }
+  .nav-tabs a {
+    text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14px;
+    background: var(--card); padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--line); transition: .2s;
+  }
+  .nav-tabs a:hover, .nav-tabs a.active {
+    color: var(--accent); border-color: var(--accent); transform: translateY(-1px);
+  }
+
+  section { margin-top: 40px; scroll-margin-top: 140px; }
+  .section-title { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; font-size: 28px; font-weight: 800; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; justify-content: center; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    border-top: 4px solid var(--accent);
+    padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .card-title { font-family: "JetBrains Mono", "Fira Code", monospace; font-weight: 800; font-size: 18px; color: var(--accent); }
+
+  .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+  .badge.blue { color: var(--accent); background: var(--accent-soft); }
+  .badge.green { color: var(--green); background: var(--green-soft); }
+  .badge.amber { color: var(--amber); background: var(--amber-soft); }
+  .badge.purple { color: var(--purple); background: var(--purple-soft); }
+  .badge.red { color: var(--red); background: var(--red-soft); }
+
+  .card-desc { color: var(--text); font-size: 15px; margin-bottom: 24px; flex-grow: 1; }
+
+  .code-block {
+    position: relative; background: var(--codebg); color: #e5e7eb;
+    padding: 16px 50px 16px 20px; border-radius: 16px;
+    font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 14px;
+    white-space: pre-wrap; cursor: pointer; overflow: hidden;
+  }
+  .copy-btn {
+    position: absolute; right: 8px; top: 8px; border: 0; border-radius: 8px;
+    padding: 6px 10px; cursor: pointer; background: rgba(255,255,255,.1);
+    color: white; font-size: 12px; transition: 0.2s; font-weight: bold;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,.2); }
+
+  .term {
+    color: var(--accent); font-weight: 600; border-bottom: 1px dashed var(--accent);
+    cursor: pointer; position: relative; transition: all 0.2s; padding: 0 2px;
+  }
+  .term:hover { background: var(--accent-soft); border-radius: 4px; }
+
+  .popover {
+    position: absolute; background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 12px 40px rgba(74, 64, 58, 0.15); border-radius: 16px; padding: 20px;
+    width: max-content; max-width: 320px; z-index: 1000; opacity: 0; visibility: hidden;
+    transform: translateY(10px) scale(0.95); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  [data-theme="dark"] .popover { box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+  .popover.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+  .popover-title { margin: 0 0 10px 0; font-size: 16px; color: var(--accent); font-weight: 800; font-family: monospace; }
+  .popover-desc { margin: 0; font-size: 14.5px; color: var(--text); line-height: 1.6; }
+
+  .hidden { display: none !important; }
+  footer { text-align: center; margin-top: 60px; color: var(--muted); font-size: 14px; padding-bottom: 40px;}
+
+  @media (max-width: 768px) {
+    .hero { padding: 32px 20px; border-radius: 20px; }
+    .hero h1 { font-size: 28px; }
+    .search-wrapper { padding: 0; }
+    .grid { grid-template-columns: 1fr; }
+    .nav-tabs { top: 50px; }
+  }
+</style>
+</head>
+<body data-theme="light">
+
+  <nav>
+    <div class="nav-title"><span>📘</span> {{NAV_TITLE}}</div>
+    <button class="theme-toggle" id="themeBtn" title="切换深色/浅色模式">🌓</button>
+  </nav>
+
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">{{VERSION_OR_TAG}}</div>
+      <h1>{{MAIN_HEADING}}</h1>
+      <p>{{SUBTITLE_DESC}}</p>
+    </header>
+
+    <div class="search-wrapper">
+      <i>🔍</i>
+      <input type="text" id="searchInput" placeholder="{{SEARCH_PLACEHOLDER}}" autocomplete="off">
+    </div>
+
+    <div class="nav-tabs">
+      {{NAV_LINKS}}
+    </div>
+
+    {{CATEGORIES_HTML}}
+  </main>
+
+  <footer>
+    <p>Generated by Interactive Doc Builder Skill &middot; AI Native Experience</p>
+  </footer>
+
+  <div id="termPopover" class="popover">
+    <h4 id="popTitle" class="popover-title">Title</h4>
+    <p id="popDesc" class="popover-desc">Description</p>
+  </div>
+
+  <script id="dictionaryData" type="application/json">
+{{DICTIONARY_JSON}}
+  </script>
+
+  <script>
+  (function() {
+    // Theme
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Copy
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const text = e.target.parentElement.getAttribute('data-copy');
+        await navigator.clipboard.writeText(text);
+        const orig = e.target.textContent;
+        e.target.textContent = '已复制';
+        setTimeout(() => e.target.textContent = orig, 2000);
+      });
+    });
+
+    // Search
+    const searchInput = document.getElementById('searchInput');
+    const categories = document.querySelectorAll('.category');
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      categories.forEach(cat => {
+        let count = 0;
+        cat.querySelectorAll('.card').forEach(card => {
+          const data = (card.getAttribute('data-search') || '') + card.querySelector('.card-desc').textContent;
+          if (data.toLowerCase().includes(q)) {
+            card.classList.remove('hidden');
+            count++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        cat.classList.toggle('hidden', count === 0);
+      });
+    });
+
+    // Scroll Spy
+    const navLinks = document.querySelectorAll('.nav-tabs a');
+    const sections = document.querySelectorAll('.category');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) current = section.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href').includes(current) && current !== '') a.classList.add('active');
+      });
+    }, { passive: true });
+
+    // Dictionary
+    let terms = {};
+    try { terms = JSON.parse(document.getElementById('dictionaryData').textContent); } catch (e) { /* ignore */ }
+
+    // Popover
+    const popover = document.getElementById('termPopover');
+    const popTitle = document.getElementById('popTitle');
+    const popDesc = document.getElementById('popDesc');
+    let activeTerm = null;
+
+    document.querySelectorAll('.term').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = el.getAttribute('data-term');
+        const data = terms[key];
+        if (!data) return;
+        if (activeTerm === el && popover.classList.contains('show')) { closePopover(); return; }
+
+        popTitle.textContent = data.title;
+        popDesc.textContent = data.desc;
+        const rect = el.getBoundingClientRect();
+        const pw = Math.min(popover.offsetWidth || 280, 320);
+        let left = rect.left + window.scrollX - 20;
+        if (left + pw > window.innerWidth) left = window.innerWidth - pw - 20;
+        if (left < 10) left = 10;
+        popover.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+        popover.style.left = left + 'px';
+        popover.classList.add('show');
+        activeTerm = el;
+      });
+    });
+
+    function closePopover() { popover.classList.remove('show'); activeTerm = null; }
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('show') && !popover.contains(e.target)) closePopover();
+    });
+    window.addEventListener('scroll', () => { if (popover.classList.contains('show')) closePopover(); }, { passive: true });
+  })();
+  </script>
+</body>
+</html>
