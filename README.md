@@ -1,5 +1,18 @@
 # Interactive Doc Builder | 交互式文档生成器
 
+<!-- techdou-show:begin -->
+
+![Interactive Doc Builder — 把技术资料做成可搜索的页面](.github/readme/techdou-show.webp)
+
+把长篇技术讨论、文档或教程整理成单文件 HTML，读者可以按章节浏览、页内搜索并查看术语解释。
+
+**可以这样问**
+
+> 把这段技术讨论整理成一个能按章节浏览的 HTML 页面，加上页内搜索和术语解释。
+
+<!-- techdou-show:end -->
+
+
 [English](#english) | [中文](#中文)
 
 ---
