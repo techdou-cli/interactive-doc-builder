@@ -2,73 +2,48 @@
 
 <!-- techdou-show:begin -->
 
-![Interactive Doc Builder — 把技术资料做成可搜索的页面](.github/readme/techdou-show.webp)
+[English](README.en.md)
 
-把长篇技术讨论、文档或教程整理成单文件 HTML，读者可以按章节浏览、页内搜索并查看术语解释。
-
-**可以这样问**
-
-> 把这段技术讨论整理成一个能按章节浏览的 HTML 页面，加上页内搜索和术语解释。
+![Interactive Doc Builder 项目配图](.github/readme/techdou-show.webp)
 
 <!-- techdou-show:end -->
 
-
-[English](#english) | [中文](#中文)
-
----
-
-<a id="english"></a>
-## English
-
-A portable Agent Skill that converts long technical discussions, documentation, or tutorials into **beautiful, interactive, single-file HTML dashboards**. Helps readers avoid long walls of text by producing structured pages with dark mode, search, and dictionary popovers.
-
-### What it does
-
-- Transforms dense technical content into structured, interactive HTML
-- Single-file output — easy to share, no dependencies at view time
-- Dark mode, in-page search, and technical-term tooltips
-- UI text defaults to natural, fluent Chinese (configurable)
-
-### When to use
-
-- Format a long discussion into a navigable page
-- Create a cheat sheet from scattered docs
-- Summarize documentation into an interactive HTML file
-
-### Project structure
-
-```text
-interactive-doc-builder/
-├── SKILL.md                  Routing rules and content-analysis workflow
-├── assets/
-│   ├── template.html         Base HTML template with injection placeholders
-│   └── premium.html          Premium variant with richer styling
-├── references/               Reference docs for content classification
-└── scripts/                  Helper scripts
-```
-
----
+把长篇技术讨论、文档或教程整理成可分享的单文件 HTML。读者可按章节浏览、搜索页面、点开术语解释或切换深色主题。适合整理指令速查、配置说明和技术资料。
 
 <a id="中文"></a>
-## 中文
 
-可移植 Agent Skill，把长篇技术讨论、文档或教程转换成**美观、交互式的单文件 HTML 看板**。通过结构化页面 + 暗色模式 + 搜索 + 术语浮窗，帮助读者避免阅读长篇大论。
+## 核心功能
 
-### 核心功能
+- 把资料分成主题和条目。条目可包含命令、接口、规则和可复制的代码。
+- 用章节锚点导航，按关键词搜索卡片，为术语添加解释浮窗。
+- 模板把样式和交互放在同一个 HTML 文件中。用浏览器打开即可。界面默认用中文，用户可指定其他语言。
 
-- 把密集技术内容转换为结构化、可交互的 HTML
-- 单文件输出——易于分享，浏览时无外部依赖
-- 暗色模式、页内搜索、技术术语浮窗
-- UI 文本默认自然流畅的中文（可配置）
+## 使用方法
 
-### 触发场景
+把要整理的材料与输出路径交给已加载 [SKILL.md](SKILL.md) 的 Agent。例如“把这段部署讨论整理成单文件 HTML，按配置、命令和排错分组，加上搜索和术语解释。”
 
-- 把长讨论整理成可导航页面
-- 从分散文档生成速查表
-- 把文档总结成交互式 HTML 文件
+1. 从材料中确定分类、条目和需要解释的术语。保留原命令和参数含义。
+2. 打开 [基础模板](assets/template.html)，按其占位符填入标题、导航、内容和术语词典。 [替代模板](assets/premium.html)使用不同的布局和占位符，选用时以该文件为准。
+3. 在授权的目标路径写入 HTML 文件。打开页面检查章节跳转、搜索、术语解释和复制按钮。
 
----
+### 基础模板字段
 
-## License | 协议
+| 字段 | 用途 |
+| --- | --- |
+| `{{DOC_TITLE}}`、`{{NAV_TITLE}}` | 浏览器标签页标题和页面导航标题 |
+| `{{VERSION_OR_TAG}}`、`{{MAIN_HEADING}}`、`{{SUBTITLE_DESC}}` | 页面标签、主标题和简介 |
+| `{{SEARCH_PLACEHOLDER}}` | 搜索框提示 |
+| `{{NAV_LINKS}}`、`{{CATEGORIES_HTML}}` | 章节链接和内容卡片 |
+| `{{DICTIONARY_JSON}}` | 由 `data-term` 键引用的术语词典 |
 
-MIT
+词典需是正确转义的 JSON。导航目标须对应实际章节，`data-copy` 的内容须与展示的代码一致。交付前检查是否还有未替换的占位符，以及读者看到的语言是否符合要求。
+
+## 项目结构
+
+- [SKILL.md](SKILL.md) 说明内容分析、模板字段和检查步骤。
+- [assets/template.html](assets/template.html) 是基础模板。
+- [assets/premium.html](assets/premium.html) 是另一套布局模板。
+
+## 许可
+
+MIT。
